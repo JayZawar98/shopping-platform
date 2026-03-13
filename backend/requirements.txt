@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic-settings
+pinecone-client
+faiss-cpu
+onnxruntime
+pandas
+numpy
+Pillow
+transformers
+torch
+tqdm
+python-dotenv
+python-multipart

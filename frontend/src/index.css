@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,400&family=Inter:wght@300;400;600&family=Montserrat:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --color-paper: #FAF9F6;
+    --color-ink: #1A1A1A;
+    --color-sand: #E5E1DA;
+    --color-gold: #8B7E74;
+
+    --font-display: 'Cormorant Garamond', serif;
+    --font-main: 'Inter', sans-serif;
+    --font-accent: 'Montserrat', sans-serif;
+}
+
+.liquid-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(60px) saturate(200%);
+    -webkit-backdrop-filter: blur(60px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+        0 8px 32px 0 rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Paper Texture Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+h1,
+h2,
+h3,
+.display-serif {
+    font-family: var(--font-display);
+    font-weight: 300;
+}
+
+.nav-label {
+    font-family: var(--font-accent);
+    font-size: 11px;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+    color: var(--color-gold);
+}
+
+.atelier-card {
+    background: white;
+    border: 1px solid var(--color-sand);
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.atelier-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+}
+
+.btn-atelier {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    font-family: var(--font-accent);
+    font-size: 12px;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-atelier:hover {
+    background-color: var(--color-gold);
+    transform: scale(1.02);
+}
+
+.style-tag {
+    background: var(--color-paper);
+    border: 1px solid var(--color-sand);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-family: var(--font-accent);
+    text-transform: uppercase;
+}
+
+/* Scrollbar Style */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-sand);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold);
+}
+
+/* Page Transitions */
+.reveal-text {
+    animation: reveal 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
